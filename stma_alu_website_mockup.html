@@ -1,0 +1,574 @@
+<html lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+<!--
+*
+	{margin:0;
+	padding:0;
+	box-sizing:border-box}
+body
+	{font-family:'DM Sans',sans-serif;
+	background:#f7f5f0;
+	color:#1a1a1a}
+nav
+	{background:#0d1b2a;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding:0 48px;
+	height:64px;
+	position:sticky;
+	top:0;
+	z-index:100}
+.logo
+	{display:flex;
+	align-items:center;
+	color:white}
+.logo-icon
+	{width:36px;
+	height:36px;
+	background:#c9a84c;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:700;
+	font-size:14px;
+	color:#0d1b2a;
+	border-radius:4px}
+.logo-text
+	{font-family:'Playfair Display',serif;
+	font-size:18px;
+	letter-spacing:0.5px}
+.logo-sub
+	{font-size:10px;
+	color:#c9a84c;
+	letter-spacing:2px;
+	text-transform:uppercase}
+nav ul
+	{list-style:none;
+	display:flex}
+nav ul a
+	{color:rgba(255,255,255,0.75);
+	text-decoration:none;
+	font-size:13px;
+	font-weight:400;
+	letter-spacing:0.3px}
+nav ul a:hover
+	{color:#c9a84c}
+.nav-cta
+	{background:#c9a84c;
+	color:#0d1b2a;
+	padding:8px 20px;
+	border-radius:3px;
+	font-size:13px;
+	font-weight:500;
+	text-decoration:none}
+.hero
+	{background:#0d1b2a;
+	color:white;
+	padding:100px 48px 80px;
+	display:grid;
+	align-items:center;
+	min-height:520px;
+	overflow:hidden}
+.hero-content
+	{z-index:2}
+.hero-badge
+	{display:inline-block;
+	background:rgba(201,168,76,0.15);
+	border:1px solid #c9a84c;
+	color:#c9a84c;
+	font-size:11px;
+	letter-spacing:2px;
+	text-transform:uppercase;
+	padding:6px 16px;
+	border-radius:2px;
+	margin-bottom:24px}
+.hero h1
+	{font-family:'Playfair Display',serif;
+	font-size:52px;
+	line-height:1.1;
+	margin-bottom:20px;
+	font-weight:700}
+.hero h1 span
+	{color:#c9a84c}
+.hero p
+	{font-size:15px;
+	color:rgba(255,255,255,0.65);
+	line-height:1.7;
+	max-width:440px;
+	margin-bottom:36px}
+.hero-btns
+	{display:flex}
+.btn-primary
+	{background:#c9a84c;
+	color:#0d1b2a;
+	padding:13px 28px;
+	font-size:13px;
+	font-weight:500;
+	text-decoration:none;
+	border-radius:3px;
+	letter-spacing:0.3px}
+.btn-outline
+	{border:1px solid rgba(255,255,255,0.3);
+	color:white;
+	padding:13px 28px;
+	font-size:13px;
+	text-decoration:none;
+	border-radius:3px}
+.hero-visual
+	{z-index:2;
+	display:grid}
+.hero-card
+	{background:rgba(255,255,255,0.06);
+	border:1px solid rgba(255,255,255,0.1);
+	border-radius:6px;
+	padding:20px;
+	text-align:center}
+.hero-card.tall
+	{display:flex;
+	flex-direction:column;
+	justify-content:center}
+.hero-card-icon
+	{font-size:28px;
+	margin-bottom:10px;
+	display:block}
+.hero-card h3
+	{font-size:13px;
+	color:white;
+	font-weight:500;
+	margin-bottom:4px}
+.hero-card p
+	{font-size:11px;
+	color:rgba(255,255,255,0.45);
+	line-height:1.5}
+.stats-bar
+	{background:#c9a84c;
+	display:grid;
+	padding:0 48px}
+.stat-item
+	{padding:28px 24px;
+	border-right:1px solid rgba(13,27,42,0.15);
+	text-align:center}
+.stat-num
+	{font-family:'Playfair Display',serif;
+	font-size:32px;
+	font-weight:700;
+	color:#0d1b2a}
+.stat-label
+	{font-size:11px;
+	color:rgba(13,27,42,0.65);
+	text-transform:uppercase;
+	letter-spacing:1px;
+	margin-top:2px}
+.services
+	{padding:90px 48px;
+	background:#f7f5f0}
+.section-header
+	{margin-bottom:56px}
+.section-eyebrow
+	{font-size:11px;
+	letter-spacing:3px;
+	text-transform:uppercase;
+	color:#c9a84c;
+	margin-bottom:12px}
+.section-title
+	{font-family:'Playfair Display',serif;
+	font-size:38px;
+	color:#0d1b2a;
+	max-width:500px;
+	line-height:1.2}
+.services-grid
+	{display:grid}
+.service-card
+	{background:white;
+	border-radius:6px;
+	padding:36px 28px;
+	border:1px solid #e8e4dc}
+.service-card.featured
+	{background:#0d1b2a;
+	border-color:#0d1b2a;
+	color:white}
+.service-num
+	{font-family:'Playfair Display',serif;
+	font-size:36px;
+	color:#e8e4dc;
+	font-weight:700;
+	margin-bottom:20px;
+	display:block}
+.service-card.featured .service-num
+	{color:rgba(201,168,76,0.25)}
+.service-icon-box
+	{width:44px;
+	height:44px;
+	background:#f7f5f0;
+	border-radius:4px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:20px;
+	margin-bottom:20px}
+.service-card.featured .service-icon-box
+	{background:rgba(201,168,76,0.15)}
+.service-card h3
+	{font-size:16px;
+	font-weight:500;
+	margin-bottom:10px;
+	color:#0d1b2a}
+.service-card.featured h3
+	{color:white}
+.service-card p
+	{font-size:13px;
+	color:#888;
+	line-height:1.6}
+.service-card.featured p
+	{color:rgba(255,255,255,0.5)}
+.service-tag
+	{display:inline-block;
+	margin-top:16px;
+	font-size:11px;
+	color:#c9a84c;
+	letter-spacing:1px;
+	text-transform:uppercase}
+.service-card.featured .service-tag
+	{color:#c9a84c}
+.why-us
+	{background:#0d1b2a;
+	padding:90px 48px;
+	display:grid;
+	align-items:center}
+.why-content h2
+	{font-family:'Playfair Display',serif;
+	font-size:38px;
+	color:white;
+	line-height:1.2;
+	margin-bottom:20px}
+.why-content h2 em
+	{color:#c9a84c;
+	font-style:normal}
+.why-content p
+	{font-size:14px;
+	color:rgba(255,255,255,0.55);
+	line-height:1.8;
+	margin-bottom:32px}
+.feature-list
+	{display:flex;
+	flex-direction:column}
+.feature-item
+	{display:flex;
+	align-items:flex-start}
+.feature-dot
+	{width:8px;
+	height:8px;
+	min-width:8px;
+	background:#c9a84c;
+	border-radius:50%;
+	margin-top:6px}
+.feature-item h4
+	{font-size:14px;
+	font-weight:500;
+	color:white;
+	margin-bottom:4px}
+.feature-item p
+	{font-size:13px;
+	color:rgba(255,255,255,0.45);
+	line-height:1.5}
+.why-visual
+	{display:grid}
+.why-box
+	{background:rgba(255,255,255,0.04);
+	border:1px solid rgba(255,255,255,0.08);
+	border-radius:6px;
+	padding:24px}
+.why-box.accent
+	{background:#c9a84c;
+	border-color:#c9a84c}
+.why-box.accent h3
+	{font-size:18px;
+	color:#0d1b2a;
+	font-weight:500;
+	font-family:'Playfair Display',serif;
+	margin-bottom:6px}
+.why-box.accent p
+	{font-size:13px;
+	color:rgba(13,27,42,0.65)}
+.why-box h4
+	{font-size:13px;
+	color:rgba(255,255,255,0.6);
+	margin-bottom:6px;
+	font-weight:400}
+.why-box .big
+	{font-family:'Playfair Display',serif;
+	font-size:28px;
+	color:white;
+	font-weight:700}
+.contact
+	{background:#f7f5f0;
+	padding:90px 48px;
+	display:grid}
+.contact h2
+	{font-family:'Playfair Display',serif;
+	font-size:38px;
+	color:#0d1b2a;
+	margin-bottom:16px}
+.contact p
+	{font-size:14px;
+	color:#888;
+	line-height:1.7;
+	margin-bottom:32px}
+.contact-info
+	{display:flex;
+	flex-direction:column}
+.contact-row
+	{display:flex;
+	align-items:flex-start}
+.contact-icon
+	{width:36px;
+	height:36px;
+	min-width:36px;
+	background:#0d1b2a;
+	border-radius:4px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:15px;
+	color:#c9a84c}
+.contact-row h4
+	{font-size:12px;
+	color:#aaa;
+	text-transform:uppercase;
+	letter-spacing:1px;
+	margin-bottom:2px}
+.contact-row p
+	{font-size:14px;
+	color:#0d1b2a;
+	font-size:13px;
+	line-height:1.5;
+	margin:0}
+.contact-form
+	{display:flex;
+	flex-direction:column}
+.form-row
+	{display:grid}
+.contact-form input, .contact-form select, .contact-form textarea
+	{width:100%;
+	padding:12px 16px;
+	border:1px solid #e0dcd4;
+	border-radius:4px;
+	font-size:13px;
+	font-family:'DM Sans',sans-serif;
+	background:white;
+	color:#1a1a1a;
+	outline:none}
+.contact-form input:focus, .contact-form textarea:focus
+	{border-color:#c9a84c}
+.contact-form textarea
+	{height:100px}
+.submit-btn
+	{background:#0d1b2a;
+	color:white;
+	padding:14px 28px;
+	font-size:13px;
+	font-weight:500;
+	border:none;
+	border-radius:4px;
+	text-align:center;
+	letter-spacing:0.3px;
+	width:100%}
+footer
+	{background:#060f18;
+	color:rgba(255,255,255,0.4);
+	padding:32px 48px;
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	font-size:12px}
+footer .logo-text
+	{color:white;
+	font-size:15px}
+footer .logo-sub
+	{color:#c9a84c}
+-->
+</style>
+</head>
+<body>
+<div class="logo">
+<div class="logo-icon">SA</div>
+<div>
+<div class="logo-text">STMA ALU</div>
+<div class="logo-sub">Menuiserie &amp; Vitrerie</div>
+</div>
+</div>
+<ul>
+<li><a href="#">Accueil</a></li><li><a href="#">Services</a></li><li><a href="#">Réalisations</a></li><li><a href="#">À propos</a></li><li><a href="#">Contact</a></li></ul>
+<a href="#" class="nav-cta">Demander un devis</a>
+<div class="hero-content"><span class="hero-badge">Cotonou, Bénin · Depuis des années</span>
+<h1>L'aluminium<br>
+et le verre,<br>
+<span>à votre mesure</span></h1>
+<p>Spécialiste en menuiserie aluminium, vitrerie, fabrication de meubles et pose de fenêtres. De la conception à la pose, nous réalisons vos projets complets à Cotonou et partout au Bénin.</p>
+<div class="hero-btns"><a href="#" class="btn-primary">Voir nos réalisations</a> <a href="#" class="btn-outline">
+Nous contacter</a> </div>
+</div>
+<div class="hero-visual">
+<div class="hero-card tall" style="background:rgba(201,168,76,0.08); border-color:rgba(201,168,76,0.25)">
+<span class="hero-card-icon">🪟</span>
+<h3>Fenêtres &amp; Portes</h3>
+<p>Aluminium, verre, sur mesure</p>
+</div>
+<div class="hero-card"><span class="hero-card-icon">🛋️</span>
+<h3>Meubles</h3>
+<p>Armoires, guéridons, dressing</p>
+</div>
+<div class="hero-card"><span class="hero-card-icon">📺</span>
+<h3>Pose TV</h3>
+<p>Installation murale professionnelle</p>
+</div>
+</div>
+<div class="stats-bar">
+<div class="stat-item">
+<div class="stat-num">500+</div>
+<div class="stat-label">Chantiers réalisés</div>
+</div>
+<div class="stat-item">
+<div class="stat-num">10+</div>
+<div class="stat-label">Années d'expérience</div>
+</div>
+<div class="stat-item">
+<div class="stat-num">100%</div>
+<div class="stat-label">Clé en main</div>
+</div>
+<div class="stat-item">
+<div class="stat-num">Bénin</div>
+<div class="stat-label">Couverture nationale</div>
+</div>
+</div>
+<div class="section-header">
+<div class="section-eyebrow">Ce que nous faisons</div>
+<h2 class="section-title">Tout ce dont vous avez besoin, sous un seul toit</h2>
+</div>
+<div class="services-grid">
+<div class="service-card featured">
+<div class="service-icon-box">🏗️</div>
+<h3>Chantiers complets</h3>
+<p>Nous prenons en charge vos projets de A à Z — fenêtres, portes, vitrerie, mobilier. Un seul interlocuteur pour tout votre chantier.</p>
+<span class="service-tag">Notre spécialité →</span> </div>
+<div class="service-card">
+<div class="service-icon-box">🪟</div>
+<h3>Fenêtres &amp; baies vitrées</h3>
+<p>Fabrication et pose de fenêtres aluminium, coulissantes, à battants, baies vitrées — sur mesure.</p>
+<span class="service-tag">Sur mesure →</span> </div>
+<div class="service-card">
+<div class="service-icon-box">🚪</div>
+<h3>Portes vitrées &amp; blindées</h3>
+<p>Portes d'entrée, portes intérieures vitrées, portails aluminium avec finitions premium.</p>
+<span class="service-tag">Alu &amp; verre →</span> </div>
+<div class="service-card">
+<div class="service-icon-box">🪞</div>
+<h3>Vitrerie &amp; miroiterie</h3>
+<p>Poses de vitres, miroirs, cloisons vitrées, verrières intérieures pour particuliers et professionnels.</p>
+<span class="service-tag">Décoration →</span> </div>
+<div class="service-card">
+<div class="service-icon-box">🛋️</div>
+<h3>Fabrication de meubles</h3>
+<p>Armoires, dressings, guéridons, tables — fabriqués à la main en aluminium et bois selon vos plans.</p>
+<span class="service-tag">Personnalisé →</span> </div>
+<div class="service-card">
+<div class="service-icon-box">📺</div>
+<h3>Pose TV &amp; accessoires</h3>
+<p>Installation murale de téléviseurs, fixation de climatiseurs et aménagement de meubles TV intégrés.</p>
+<span class="service-tag">Installation →</span> </div>
+</div>
+<div class="why-content">
+<div class="section-eyebrow" style="color:#c9a84c">Pourquoi nous choisir</div>
+<h2>Une équipe qui s'engage<br>
+pour <em>chaque projet</em></h2>
+<p>Basés à Akpakpa, Cotonou, nous mettons notre expertise au service de vos projets, qu'ils soient résidentiels ou commerciaux. Qualité, rigueur et délais respectés.</p>
+<div class="feature-list">
+<div class="feature-item">
+<div class="feature-dot"></div>
+<div>
+<h4>Fabrication sur mesure</h4>
+<p>Chaque pièce est conçue selon vos dimensions et vos besoins spécifiques.</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="feature-dot"></div>
+<div>
+<h4>Équipe qualifiée &amp; expérimentée</h4>
+<p>Des artisans formés, des outils modernes et un suivi de chantier rigoureux.</p>
+</div>
+</div>
+<div class="feature-item">
+<div class="feature-dot"></div>
+<div>
+<h4>Tout corps de métier</h4>
+<p>Vitrerie, menuiserie, mobilier, installation — un seul prestataire pour tout gérer.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="why-visual">
+<div class="why-box accent">
+<h3>Devis gratuit et sans engagement</h3>
+<p>Contactez-nous pour discuter de votre projet. Nous vous répondons rapidement.</p>
+</div>
+<div class="why-box">
+<h4>Pose TV</h4>
+<div class="big">✓</div>
+</div>
+<div class="why-box">
+<h4>Meubles alu</h4>
+<div class="big">✓</div>
+</div>
+</div>
+<div>
+<div class="section-eyebrow">Contactez-nous</div>
+<h2>Discutons de votre projet</h2>
+<p>Vous avez un chantier à réaliser ? Un meuble à fabriquer ? Une vitre à poser ? Écrivez-nous ou venez nous voir directement à notre atelier.</p>
+<div class="contact-info">
+<div class="contact-row">
+<div class="contact-icon">📍</div>
+<div>
+<h4>Adresse</h4>
+<p>Cotonou Akpakpa, Rue 467 Yagbé<br>
+À côté de l'Église Protection</p>
+</div>
+</div>
+<div class="contact-row">
+<div class="contact-icon">📞</div>
+<div>
+<h4>Téléphone</h4>
+<p>+229 XX XX XX XX</p>
+</div>
+</div>
+<div class="contact-row">
+<div class="contact-icon">🕐</div>
+<div>
+<h4>Horaires</h4>
+<p>Lundi – Samedi : 7h00 – 18h00</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<div class="contact-form">
+<div class="form-row"><input type="text"> <input type="text"> </div>
+<input type="email"> <select> <option>Type de service</option> <option>Fenêtres / Portes
+</option> <option>Vitrerie</option> <option>Fabrication de meuble</option> <option>
+Pose TV</option> <option>Chantier complet</option> </select> <textarea></textarea>
+<button class="submit-btn">Envoyer ma demande →</button> </div>
+</div>
+<div class="logo">
+<div class="logo-icon" style="background:#c9a84c; width:30px; height:30px; font-size:12px">
+SA</div>
+<div style="margin-left:8px">
+<div class="logo-text">STMA ALU</div>
+<div class="logo-sub" style="font-size:9px">Cotonou, Bénin</div>
+</div>
+</div>
+<span>© 2025 STMA ALU — Tous droits réservés</span> <span>Akpakpa · Rue 467 · Cotonou</span>
+</body>
+</html>
